@@ -50,7 +50,7 @@ window.Portfolio["topology-optimized-subwoofer"] = {
 
     {
       id: "components",
-      heading: "The Components Set the Requirements",
+      heading: "Component Constraints",
       body: [
         "Before any geometry existed, I measured the salvaged drivers and wrote down what each physical property forced the enclosure to do. The list below is the actual requirement set the design was built from."
       ],
@@ -72,10 +72,10 @@ window.Portfolio["topology-optimized-subwoofer"] = {
       id: "topology",
       heading: "Topology Optimization",
       body: [
-        "With the interfaces fixed, the only real design freedom left was where material belonged. Instead of guessing at a panel thickness and adding ribs by eye, I set the enclosure up as a topology optimization study in SolidWorks.",
+        "With the interfaces fixed, the remaining design freedom was where material belonged. I set the enclosure up as a topology optimization study in SolidWorks.",
         "The design space was the outer envelope minus the volume the drivers and wiring needed. The driver mounting interfaces, the panel seams, and the terminal area were locked as retained regions, since those are the places the structure has to exist regardless of what the optimizer would prefer.",
         "The load case is the one that matters for a speaker cabinet. A driver pushes against its own basket, so the enclosure sees a reaction force along the axis of cone motion, reversing at the drive frequency. Optimizing for stiffness under that load puts material where it resists panel flex and removes it where it was only adding mass.",
-        "The result is visible on the finished part. Material is retained in continuous paths between the driver mounts and the corners of the box, and cleared from the middle of the faces, which is what produces the filleted corner webs on the front."
+        "The result is visible on the finished part. Material is retained in continuous paths between the driver mounts and the corners of the box, and cleared from the middle of the faces, producing the filleted corner webs on the front."
       ]
       // figures: [
       //   { src: "design-space.jpg",  caption: "Design space with the retained regions locked." },
@@ -87,11 +87,11 @@ window.Portfolio["topology-optimized-subwoofer"] = {
       id: "enclosure",
       heading: "Enclosure Design",
       body: [
-        "A topology result is a starting point, not a part. The raw output was rebuilt into clean, manufacturable geometry with real wall thicknesses, sealing faces, and fastener provisions.",
+        "The raw optimization output was rebuilt into manufacturable geometry with real wall thicknesses, sealing faces, and fastener provisions.",
         "The acoustic requirements were kept separate from the structural ones and had to hold at the same time. The enclosure had to seal, and it had to keep its own panel resonances away from the band the drivers work in. Stiffening the panels serves both goals at once, since a panel that does not flex also does not radiate sound of its own."
       ],
       list: [
-        "Wall sections carried through from the optimization result instead of set to one uniform thickness.",
+        "Wall sections carried through from the optimization result.",
         "Sealing faces added at every joint so the enclosure holds pressure.",
         "Both drivers stacked on a single baffle to keep the footprint narrow.",
         "Fastener provisions placed so the drivers can be removed without disturbing the structure."
@@ -108,8 +108,8 @@ window.Portfolio["topology-optimized-subwoofer"] = {
       ],
       list: [
         "Drivers wired in series, raising the proprietary Bose impedance to a standard amplifier load.",
-        "Series chosen over parallel deliberately, since parallel would have halved the impedance instead of raising it.",
-        "Amplification sourced to match the resulting load, not bought first and matched afterward.",
+        "Series chosen over parallel, since parallel would have halved the impedance.",
+        "Amplification sourced to match the resulting load.",
         "Internal leads routed through the structure, away from the motor assemblies.",
         "Terminations and strain relief done so the drivers can be removed without cutting wire."
       ]
@@ -121,7 +121,7 @@ window.Portfolio["topology-optimized-subwoofer"] = {
       heading: "Result",
       body: [
         "The system is built and in daily use. A set of drivers that would have been thrown out with the dead electronics is now working again inside a structure designed specifically for them.",
-        "The part of this project worth keeping is the method, not the speaker. Starting from components I could not change forced every dimension to trace back to a measured constraint, and using topology optimization meant the material distribution was decided by the load path instead of by habit."
+        "Starting from components I could not change forced every dimension to trace back to a measured constraint, and the topology study put the material where the load path needed it."
       ]
       // figures: [ { src: "finished.jpg", caption: "The finished enclosure in use." } ]
     }

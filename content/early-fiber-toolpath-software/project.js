@@ -101,10 +101,10 @@ window.Portfolio["early-fiber-toolpath-software"] = {
 
     {
       id: "takeaway",
-      heading: "What I Took From It",
+      heading: "Outcome",
       body: [
-        "This was the first time I built a tool because the work in front of me could not proceed without one. It is also where the limits of a prototype became obvious: the program did the hard part correctly and still left a manual step in the middle, which is what decided the shape of everything I built afterward.",
-        "Writing software that emits machine code taught me to think about a part as a sequence of real motions instead of as geometry alone."
+        "I built this because the work could not proceed without it. The program handled the toolpath generation correctly and still left a manual merge in the middle, which set the direction for the tooling that followed.",
+        "Writing software that emits machine code meant treating a part as a sequence of machine motions and not only as geometry."
       ]
     }
   ]

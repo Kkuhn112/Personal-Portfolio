@@ -34,8 +34,8 @@ window.Portfolio["crius-cubesat"] = {
   kicker:  "Spacecraft Structures and DFM",
   featured: true,
 
-  blurb:   "A 3U CubeSat primary structure designed from the CubeSat Design Specification outward, through trade studies, CNC-driven detail design, and static and dynamic analysis, toward machined hardware.",
-  tagline: "Taking a spacecraft primary structure from written requirements to machinable, analyzed, assemblable hardware.",
+  blurb:   "A 3U CubeSat primary structure taken from the CubeSat Design Specification through trade studies, detail design, and static and dynamic analysis to machinable drawings.",
+  tagline: "A spacecraft primary structure carried from written requirements to analyzed, machinable hardware.",
 
   cover:   "Cius_1.0_SpaceShot_Glow.jpg",
   hero:    "Cius_1.0_SpaceShot_Glow.jpg",
@@ -64,7 +64,7 @@ window.Portfolio["crius-cubesat"] = {
       heading: "Overview",
       body: [
         "Crius is a 3U CubeSat primary structure built as a ground demonstrator. It is designed against real CubeSat dimensional and interface requirements so that the mechanical problem is genuine, but it is not flight-qualified hardware and is not presented as such.",
-        "The interesting part of a CubeSat structure is not the outline, which the specification largely fixes. It is everything downstream of that: how the envelope is divided into parts a machine shop can actually cut, where load travels, where material can be removed without losing stiffness, and whether a person can assemble and disassemble it without fighting the design."
+        "The specification fixes the outline. The design work is downstream of it: dividing the envelope into parts a machine shop can cut, routing the load path, removing material without losing stiffness, and keeping the structure assemblable and serviceable."
       ]
       // figures: [ { src: "crius-final-render.jpg", caption: "Final structural assembly." } ]
     },
@@ -73,7 +73,7 @@ window.Portfolio["crius-cubesat"] = {
       id: "current-model",
       heading: "Current Build State",
       body: [
-        "The model below is the assembly as it stands right now, not a finished render. It is replaced as the design progresses, so what you are rotating is the current revision, not a snapshot from whenever this page was written."
+        "The model below shows the assembly as it currently stands. It is replaced each time the design changes, so it stays current with the build."
       ],
       model: {
         src: "Crius-Current.3MF",
@@ -85,7 +85,7 @@ window.Portfolio["crius-cubesat"] = {
       id: "requirements",
       heading: "Requirements",
       body: [
-        "The geometry starts from requirements, not from a CAD sketch. The specification, the launch environment, and the machine shop each impose constraints, and every one of them has a design response and a way to verify it."
+        "The geometry starts from requirements. The specification, the launch environment, and the machine shop each impose constraints, and every one of them has a design response and a way to verify it."
       ],
       table: {
         head: ["ID", "Requirement", "Design response", "Verification"],
@@ -144,15 +144,15 @@ window.Portfolio["crius-cubesat"] = {
       id: "architecture",
       heading: "Structural Architecture",
       body: [
-        "The structure is divided so that each part is simple to hold, simple to cut, and simple to inspect, while keeping the primary load path as continuous as possible along the rails, which are integrated into the corner structure instead of bolted on.",
-        "It uses two materials, each where it earns its place. The panels are 6061 aluminum, which carries the envelope and the rails at low mass and machines predictably. The internal bracing is 304 stainless, used specifically where the structure has to be stiff in a thin section: it frames the internal volume reserved for the antenna and the solar panels. Meeting that stiffness in aluminum would have required a thicker member, and the thickness would have come directly out of payload space, so the heavier material is the lighter answer once the volume is accounted for."
+        "The structure is divided so that each part is simple to hold, simple to cut, and simple to inspect, while keeping the primary load path as continuous as possible along the rails, which are integrated into the corner structure.",
+        "The structure uses two materials. The panels are 6061 aluminum, which carries the envelope and the rails at low mass and machines predictably. The internal bracing is 304 stainless, used where the structure has to be stiff in a thin section, and it frames the internal volume reserved for the antenna and the solar panels. Meeting that stiffness in aluminum would have required a thicker member, and that thickness would have come out of payload volume."
       ],
       list: [
         "Deployment rails run the full 3U length and carry the primary launch load.",
         "6061 aluminum side panels stiffen the structure in shear and carry the internal mounting provisions.",
         "304 stainless bracing frames the internal volume reserved for the antenna and solar panels.",
         "End structures close the stack and provide the interfaces at each end.",
-        "Every structural joint uses one 2-56 screw size, threaded into custom nut plates, never into the panels themselves.",
+        "Every structural joint uses one 2-56 screw size, threaded into custom nut plates.",
         "Fasteners are concentrated at the corners, where the panels meet the rails."
       ]
       // figures: [
@@ -165,13 +165,13 @@ window.Portfolio["crius-cubesat"] = {
       id: "fasteners",
       heading: "Fasteners and Nut Plates",
       body: [
-        "At this scale the joints are the hard part. A 3U structure is mostly thin walls, and a 2-56 screw tapped straight into a thin aluminum panel engages very few threads. That joint strips long before the panel itself is in trouble, which means the fastener, not the structure, sets the limit.",
-        "The answer was to take the threads off the panels entirely. Custom nut plates carry the 2-56 threads, so the screw engages a part designed to be threaded while the panel only has to pass a clearance hole. Thread engagement stops depending on panel thickness, load spreads into the panel over the footprint of the plate instead of concentrating at a tapped hole, and the joint survives being taken apart and reassembled, which matters for a structure meant to be opened for service."
+        "A 3U structure is mostly thin walls. A 2-56 screw tapped straight into a thin aluminum panel engages very few threads and strips long before the panel itself is in trouble, so the fastener sets the limit of the joint.",
+        "Custom nut plates carry the 2-56 threads, so the screw engages a part designed to be threaded and the panel only passes a clearance hole. Thread engagement no longer depends on panel thickness, load spreads into the panel over the footprint of the plate, and the joint survives repeated disassembly for service."
       ],
       list: [
         "One screw size, 2-56, across the whole structure, so assembly needs a single driver and the bill of materials stays short.",
         "Custom nut plates sized to spread fastener load into thin panel material.",
-        "Full thread engagement set by the nut plate, not by panel thickness.",
+        "Full thread engagement set by the nut plate.",
         "Repeated assembly and disassembly without degrading the threads."
       ]
     },
@@ -180,7 +180,7 @@ window.Portfolio["crius-cubesat"] = {
       id: "dfm",
       heading: "Design for Manufacturing",
       body: [
-        "Every feature on this structure has to be cut by a real machine with real tooling. These are the specific geometry changes made after reviewing the design as a machining problem instead of a CAD model."
+        "Every feature on this structure has to be cut by a real machine with real tooling. These are the geometry changes made after reviewing the design as a machining problem."
       ],
       table: {
         head: ["Original geometry", "Manufacturing problem", "Design change", "Result"],
@@ -201,7 +201,7 @@ window.Portfolio["crius-cubesat"] = {
       id: "assembly",
       heading: "Design for Assembly",
       body: [
-        "A structure that cannot be assembled and serviced is not finished. The assembly sequence was worked out alongside the geometry, and the design changed where the original arrangement would have been awkward to build."
+        "The assembly sequence was worked out alongside the geometry, and the design changed where the original arrangement would have been awkward to build."
       ],
       list: [
         "Step 1. Join the end structure to the rails to establish the primary frame.",
@@ -211,7 +211,7 @@ window.Portfolio["crius-cubesat"] = {
         "Step 5. Install the opposite end structure.",
         "Step 6. Close the service panel last, so internal work stays reachable.",
         "All fasteners are driven from outside the structure, so no tool has to reach into a closed volume.",
-        "A single 2-56 screw size throughout, so the whole structure assembles with one driver and no hardware can be fitted in the wrong place.",
+        "A single 2-56 screw size throughout, so the whole structure assembles with one driver.",
         "Nut plates stay captive, so no loose hardware has to be held inside the structure while a panel is fitted."
       ]
       // figures: [ { src: "assembly-sequence.jpg", caption: "Assembly sequence." } ]
@@ -221,8 +221,8 @@ window.Portfolio["crius-cubesat"] = {
       id: "analysis",
       heading: "Structural Analysis",
       body: [
-        "Analysis is used to make decisions, not to produce pictures. Static and dynamic studies were run in SolidWorks, and the results drove panel thickness, pocket geometry, and where the stainless bracing had to go.",
-        "Two margins are carried separately, and keeping them separate is deliberate. The working factor of safety of 1.4 is the margin the structure is designed to hold against its expected loads. The simulation factor of 2 is applied on top of that inside the analysis, covering the distance between a linear elastic model and real hardware with joints, fasteners, and manufacturing variation. Combining them into one number would hide which part of the margin is design intent and which part is model uncertainty.",
+        "Static and dynamic studies were run in SolidWorks. The results drove panel thickness, pocket geometry, and where the stainless bracing had to go.",
+        "Two margins are carried separately. The working factor of safety of 1.4 is the margin the structure holds against its expected loads. The simulation factor of 2 is applied on top of that inside the analysis, covering the gap between a linear elastic model and real hardware with joints, fasteners, and manufacturing variation. Keeping them apart keeps design margin and model uncertainty distinguishable.",
         "These are launch-equivalent assumptions for a ground demonstrator. They are not a verified launch vehicle specification, and no qualification testing is claimed."
       ],
       table: {
@@ -242,7 +242,7 @@ window.Portfolio["crius-cubesat"] = {
       id: "mass",
       heading: "Mass Optimization",
       body: [
-        "Material was removed where it contributed little to the load path, while preserving stiffness and keeping the remaining geometry machinable. The goal was never to remove the most grams. It was to remove the grams that were not doing structural work, which is a different problem and one that only the analysis can answer."
+        "Material was removed where it contributed little to the load path, while preserving stiffness and keeping the remaining geometry machinable. The analysis identified which material was carrying load and which was not."
       ],
       table: {
         head: ["Iteration", "Change", "Mass", "Stiffness", "Machining complexity"],
@@ -260,14 +260,14 @@ window.Portfolio["crius-cubesat"] = {
       id: "decisions",
       heading: "What Analysis and Manufacturing Changed",
       body: [
-        "The final geometry came out of analysis and manufacturing feedback. It is not a first attempt that happened to work. These are the decisions those two inputs forced."
+        "Analysis and manufacturing review both changed the geometry. These are the decisions they forced."
       ],
       list: [
-        "Threads moved off the panels and into custom nut plates, because a 2-56 screw in thin aluminum is a fastener-limited joint, not a structure-limited one.",
-        "Internal bracing specified in 304 stainless instead of a thicker aluminum member, so the antenna and solar panel volume was not spent buying stiffness.",
-        "Fastener selection standardized to one 2-56 size, trading a small mass penalty at the lightly loaded joints for a shorter bill of materials and an assembly that cannot be done wrong.",
+        "Threads moved off the panels and into custom nut plates, because a 2-56 screw in thin aluminum makes a fastener-limited joint.",
+        "Internal bracing specified in 304 stainless, keeping the section thin so the antenna and solar panel volume was preserved.",
+        "Fastener selection standardized to one 2-56 size, trading a small mass penalty at the lightly loaded joints for a shorter bill of materials and a single driver at assembly.",
         "Pocket geometry regularized and internal radii opened, accepting slightly less mass saving in exchange for a part that cuts with standard tooling.",
-        "Panel material returned along the load paths the static analysis identified, after the first pocketing pass removed stiffness where the structure actually needed it."
+        "Panel material returned along the load paths the static analysis identified, after the first pocketing pass removed stiffness where the structure needed it."
       ]
       // figures: [ { src: "iteration.jpg", caption: "Panel geometry across the iterations." } ]
     },
@@ -276,13 +276,13 @@ window.Portfolio["crius-cubesat"] = {
       id: "manufacturing",
       heading: "Manufacturing",
       body: [
-        "The design is carried to the point where it could be cut. Drawings, material, workholding, and inspection are part of the deliverable, not an afterthought."
+        "The design is carried to the point where it could be cut, with drawings, material, workholding, and inspection all specified."
       ],
       list: [
-        "Drawings with GD&T applied where function requires it, not applied everywhere by default.",
+        "Drawings with GD&T applied where function requires it.",
         "Panels machined from 6061 aluminum, bracing from 304 stainless.",
         "Nut plates made as dedicated parts so the threaded feature is cut in material chosen for it.",
-        "Datums selected to control the relationship between the rails, since the rails are what the deployer actually touches.",
+        "Datums selected to control the relationship between the rails, which are the surfaces the deployer contacts.",
         "Fastener holes and nut plate pockets located from the same datums as the features they serve, to keep stack-up between them small.",
         "Inspection focused on the rail contact faces and the external envelope, which are the dimensions the specification constrains."
       ]
@@ -296,9 +296,9 @@ window.Portfolio["crius-cubesat"] = {
       id: "validation",
       heading: "Status and Validation",
       body: [
-        "What is established and what is still assumed are kept separate on purpose.",
+        "What is established and what is still assumed are listed separately.",
         "Established: the structural architecture, the material split between 6061 aluminum panels and 304 stainless bracing, the 2-56 fastener and nut plate scheme, and the static and dynamic analysis in SolidWorks against a 1.4 working factor of safety with a simulation factor of 2 applied on top.",
-        "Still open: physical build and any environmental testing. The 20 to 2000 Hz band used for the dynamic analysis is representative of a launch environment, not a specific launch vehicle requirement, so it tells you the structure has no resonance in a realistic range, not that it has been qualified to fly.",
+        "Still open: physical build and any environmental testing. The 20 to 2000 Hz band used for the dynamic analysis is representative of a launch environment, not a specific launch vehicle requirement, so it shows the structure has no resonance in a realistic range. It does not qualify the structure for flight.",
         "Crius is a ground demonstrator. The requirements it is designed against are real, the analysis assumptions are stated, and no qualification or flight heritage is claimed."
       ]
       // figures: [ { src: "assembled.jpg", caption: "Assembled structure." } ]
