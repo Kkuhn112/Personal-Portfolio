@@ -34,7 +34,7 @@ window.Portfolio["computer-vision-turret"] = {
 
   tagline: "A geared yaw stage, a servo pitch axis, and a vision loop that keeps a moving target centered.",
 
-  cover:   "turret-render-front.jpg",
+  cover:   "turret-cover.jpg",
   hero:    "turret-built.jpg",
   coverVideo: ["turret-hover.webm", "turret-hover.mp4"],
 
@@ -64,7 +64,8 @@ window.Portfolio["computer-vision-turret"] = {
         "A webcam feeds a Processing sketch that finds the balloon in the image. Processing sends the tracking error over serial to an Arduino, which drives a stepper for yaw and a servo for pitch. A second servo actuates the laser."
       ],
       figures: [
-        { src: "turret-render-side.jpg", caption: "The CAD assembly. The pitch head carries the webcam, two ultrasonic sensors and the laser, and the yaw ring gear sits under it." }
+        { src: "turret-render-front.jpg", caption: "The CAD assembly from the front. The webcam, two ultrasonic sensors and the laser sit on the pitch head." },
+        { src: "turret-render-side.jpg", caption: "From the side, showing the pitch trunnion and the yaw ring gear beneath it." }
       ]
     },
 
