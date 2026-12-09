@@ -126,11 +126,32 @@
       return '<div class="spec-row"><span class="k">' + esc(row[0]) + '</span><span class="v">' + esc(row[1]) + '</span></div>';
     }).join('');
   }
+  /* A figure is an image, or a short video when its file name says so. Give
+     "src" a list to offer the same video in several formats, since Safari
+     needs H.264 in MP4 while WebM is smaller everywhere else. */
   function figureMarkup(slug, fig) {
     var cap = fig.caption ? '<figcaption>' + esc(fig.caption) + '</figcaption>' : '';
+    var files = toArray(fig.src);
+
+    if (files.some(function (f) { return /\.(mp4|webm|ogv)$/i.test(f); })) {
+      var sources = files.map(function (file) {
+        var type = /\.webm$/i.test(file) ? 'video/webm'
+                 : /\.mp4$/i.test(file) ? 'video/mp4'
+                 : /\.ogv$/i.test(file) ? 'video/ogg' : '';
+        return '<source src="' + esc(assetPath(slug, file)) + '"' +
+               (type ? ' type="' + type + '"' : '') + '>';
+      }).join('');
+      // A short loop plays on its own. When motion is not wanted it holds on
+      // the first frame and offers controls instead.
+      var autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return '<figure class="figure figure--video"><video ' +
+        (autoplay ? 'autoplay loop ' : 'controls ') +
+        'muted playsinline preload="metadata">' + sources + '</video>' + cap + '</figure>';
+    }
+
     // A missing or misnamed image hides its whole figure, caption included,
     // rather than leaving a broken image on the page.
-    return '<figure class="figure"><img src="' + esc(assetPath(slug, fig.src)) + '" alt="' + esc(fig.caption || '') +
+    return '<figure class="figure"><img src="' + esc(assetPath(slug, files[0])) + '" alt="' + esc(fig.caption || '') +
       '" loading="lazy" data-zoom onerror="this.closest(\'figure\').hidden=true">' + cap + '</figure>';
   }
   /* Optional table:  table: { head: ["A","B"], rows: [["1","2"]] }

@@ -47,24 +47,50 @@ async function mount(block) {
     return fail(block, 'file unreachable', src);
   }
 
-  let THREE, ThreeMFLoader, TrackballControls;
+  // 3MF carries bare geometry; glTF carries its own materials. Only the
+  // libraries the file actually needs are downloaded.
+  const isGltf = /\.(glb|gltf)(\?|$)/i.test(src);
+
+  let THREE, TrackballControls, Loader, RoomEnvironment;
   try {
-    [THREE, { ThreeMFLoader }, { TrackballControls }] = await Promise.all([
+    const common = [
       import('../vendor/three/three.module.min.js'),
-      import('../vendor/three/3MFLoader.js'),
       import('../vendor/three/TrackballControls.js')
-    ]);
+    ];
+    if (isGltf) {
+      const [three, tb, gltf, meshopt, room] = await Promise.all([
+        ...common,
+        import('../vendor/three/GLTFLoader.js'),
+        import('../vendor/three/meshopt_decoder.module.js'),
+        import('../vendor/three/RoomEnvironment.js')
+      ]);
+      THREE = three;
+      TrackballControls = tb.TrackballControls;
+      RoomEnvironment = room.RoomEnvironment;
+      // The model is Meshopt compressed, which needs its decoder registered
+      // before the loader will touch the geometry.
+      Loader = new gltf.GLTFLoader().setMeshoptDecoder(meshopt.MeshoptDecoder);
+    } else {
+      const [three, tb, mf] = await Promise.all([
+        ...common,
+        import('../vendor/three/3MFLoader.js')
+      ]);
+      THREE = three;
+      TrackballControls = tb.TrackballControls;
+      Loader = new mf.ThreeMFLoader();
+    }
   } catch (e) {
     return fail(block, '3D libraries unavailable', String(e));
   }
 
   let model;
   try {
-    model = await new ThreeMFLoader().loadAsync(src, (p) => {
+    const loaded = await Loader.loadAsync(src, (p) => {
       if (p.lengthComputable && status) {
         status.textContent = 'Loading model ' + Math.round((p.loaded / p.total) * 100) + '%';
       }
     });
+    model = isGltf ? loaded.scene : loaded;
   } catch (e) {
     return fail(block, 'model failed to parse', String(e));
   }
@@ -76,27 +102,29 @@ async function mount(block) {
   // clearly against it.
   scene.background = new THREE.Color(0x333944);
 
-  // 3MF is Z-up; three.js is Y-up. The model sits inside a pivot so the idle
-  // spin is applied to the pivot, leaving the camera free to be tumbled
-  // anywhere without the two fighting each other.
-  model.rotation.x = -Math.PI / 2;
+  // 3MF is Z-up; three.js and glTF are Y-up. The model sits inside a pivot so
+  // the idle spin is applied to the pivot, leaving the camera free to be
+  // tumbled anywhere without the two fighting each other.
+  if (!isGltf) model.rotation.x = -Math.PI / 2;
   const pivot = new THREE.Group();
   pivot.add(model);
   scene.add(pivot);
 
-  // Kept dim enough that shading gradients survive. A 3MF usually arrives
-  // with no material, so a blown-out key light turns the part into a
-  // silhouette with no readable edges.
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8e97a2, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 2.0);
-  key.position.set(1, 2, 1.5);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.75);
-  fill.position.set(-1.5, 0.4, -1);
-  scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.5);
-  rim.position.set(-0.5, 0.6, 2);
-  scene.add(rim);
+  // A 3MF arrives with no material, so it is lit directly and kept dim enough
+  // that shading gradients survive. A blown-out key light turns an untextured
+  // part into a silhouette with no readable edges.
+  if (!isGltf) {
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8e97a2, 1.1));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
+    key.position.set(1, 2, 1.5);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.75);
+    fill.position.set(-1.5, 0.4, -1);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.5);
+    rim.position.set(-0.5, 0.6, 2);
+    scene.add(rim);
+  }
 
   // Frame the part regardless of its modelled size or origin.
   const box = new THREE.Box3().setFromObject(pivot);
@@ -110,6 +138,18 @@ async function mount(block) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // glTF materials are physically based. With no environment to reflect, the
+  // metal finishes exported from SolidWorks render black, so a neutral room is
+  // generated once and used as the lighting environment. This only lights the
+  // model; the stage keeps its own background colour.
+  if (isGltf) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.9;
+  }
+
   stage.appendChild(renderer.domElement);
 
   // Fit the actual bounding box rather than its sphere. A sphere fit reserves

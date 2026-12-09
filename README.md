@@ -87,6 +87,31 @@ window.Portfolio["my-project"] = {
 
 ## 3D models
 
+Two formats work. A section gets a viewer by giving it a `model`:
+
+```js
+model: { src: "TurretASM.glb", caption: "Drag to rotate." }
+```
+
+**3MF** is loaded as bare geometry and lit directly. **GLB** keeps its own
+materials and is lit with a generated room environment, so metal finishes read
+correctly. Only the libraries a given file needs are downloaded, and a page with
+no model never loads any of them.
+
+A GLB straight out of SolidWorks is far too heavy for a page. The turret export
+was 39 MB, almost all of it surface-finish normal maps that are invisible at
+this size. This brings it under 2 MB with every triangle intact:
+
+```bash
+npm install -g @gltf-transform/cli
+gltf-transform dedup    in.glb  a.glb
+gltf-transform weld     a.glb   b.glb
+gltf-transform resize   b.glb   c.glb --width 128 --height 128
+gltf-transform webp     c.glb   d.glb
+gltf-transform quantize d.glb   e.glb
+gltf-transform meshopt  e.glb   out.glb
+```
+
 The Crius page shows a 3MF that is swapped out as the build progresses. Drop a
 new export over `content/crius-cubesat/Crius-Current.3MF` and the page picks it
 up, then check it before pushing:

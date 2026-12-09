@@ -29,6 +29,28 @@ CSS, or JavaScript. You only create one folder and edit one list.
 That is the whole task. Do not touch `index.html`, `project.html`,
 `assets/`, or any other project's folder.
 
+## Videos and 3D models in a section
+
+A figure can be a video. Give `src` a list so it plays everywhere, since Safari
+needs H.264 in MP4 while WebM is smaller for everyone else:
+
+```js
+figures: [
+  { src: ["clip.webm", "clip.mp4"], caption: "What the clip shows." }
+]
+```
+
+It plays on its own, muted and looping. When the reader has reduced motion
+turned on it holds the first frame and shows controls instead.
+
+A section can also carry an interactive 3D model, as `.3mf` or `.glb`:
+
+```js
+model: { src: "Assembly.glb", caption: "Drag to rotate." }
+```
+
+See the README for how to get a SolidWorks GLB down to a size a page can carry.
+
 ## Writing style rules
 
 - Professional and factual. No marketing voice, no filler, no hype.
