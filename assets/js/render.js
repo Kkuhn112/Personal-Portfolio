@@ -211,8 +211,11 @@
       .map(function (s) { return '<a href="#' + esc(s.id) + '">' + esc(s.heading) + '</a>'; }).join('');
 
     var heroImg = p.hero || p.cover;
+    // The hero is cropped to a fixed band. "heroFocus" moves the crop when the
+    // subject does not sit in the middle of the photo, e.g. "center 32%".
+    var heroPos = p.heroFocus ? ' style="object-position:' + esc(p.heroFocus) + '"' : '';
     var heroMarkup = heroImg
-      ? '<div class="proj-hero-img reveal"><img src="' + esc(assetPath(slug, heroImg)) + '" alt="' + esc(p.title) + '" data-zoom></div>'
+      ? '<div class="proj-hero-img reveal"><img src="' + esc(assetPath(slug, heroImg)) + '" alt="' + esc(p.title) + '"' + heroPos + ' data-zoom></div>'
       : '';
 
     var links = linksMarkup(p.links);

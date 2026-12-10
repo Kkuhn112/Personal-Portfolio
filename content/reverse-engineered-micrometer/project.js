@@ -25,6 +25,8 @@ window.Portfolio["reverse-engineered-micrometer"] = {
 
   cover:   "micrometer-assembly.jpg",
   hero:    "micrometer-assembly.jpg",
+  // The micrometer sits high in this photo, so the band crop is pulled up.
+  heroFocus: "center 32%",
 
   tags:    ["Reverse Engineering", "Tolerancing", "DFM", "SolidWorks"],
 

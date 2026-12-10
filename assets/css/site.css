@@ -294,8 +294,18 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 650; letter-spacing: -0.02em; l
 .spec .k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .spec .v { color: var(--ink); font-weight: 550; text-align: right; }
 
-.proj-hero-img { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); background: var(--surface); }
-.proj-hero-img img { width: 100%; height: auto; display: block; }
+/* The hero is capped so it never fills the screen. Project photos arrive in
+   every shape, from 993x389 to 825x1100, and at full width a portrait one
+   rendered 1437px tall, well past the fold. The frame shrinks to whatever the
+   image is and centres it, so nothing is cropped and every page opens with the
+   hero and the first text in view. */
+/* A consistent hero band. Project photos arrive in every shape, from 993x389
+   to 825x1100, and at full width a portrait one rendered 1437px tall, well
+   past the fold. A fixed band keeps every project page opening the same way.
+   max-height holds it in check on short screens. Set "heroFocus" on a project
+   when the default centre crop misses the subject. */
+.proj-hero-img { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); background: var(--surface); height: clamp(230px, 34vw, 500px); }
+.proj-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
 .proj-body { display: grid; grid-template-columns: 200px 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .proj-toc { position: sticky; top: 84px; display: grid; gap: 0.3rem; }

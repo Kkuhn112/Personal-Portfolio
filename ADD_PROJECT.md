@@ -29,6 +29,21 @@ CSS, or JavaScript. You only create one folder and edit one list.
 That is the whole task. Do not touch `index.html`, `project.html`,
 `assets/`, or any other project's folder.
 
+## The hero image
+
+`hero` is cropped to a wide band so every project page opens the same way,
+whatever shape the photo is. Clicking it still opens the full uncropped image.
+
+If the band crop misses the subject, because it sits high or low in the frame
+rather than in the middle, move the crop:
+
+```js
+hero: "photo.jpg",
+heroFocus: "center 32%",
+```
+
+It takes any CSS `object-position` value. Lower percentages pull the crop up.
+
 ## Videos and 3D models in a section
 
 A figure can be a video. Give `src` a list so it plays everywhere, since Safari
