@@ -22,8 +22,7 @@ window.Portfolio["parol6-robotic-arm"] = {
   spec: [
     ["Type",     "Six-axis manipulator"],
     ["Timeline", "2025"],
-    ["Tools",    "Python, stepper drives, pneumatics"],
-    ["Status",   "Operational"]
+    ["Tools",    "Python, stepper drives, pneumatics"]
   ],
 
   links: [

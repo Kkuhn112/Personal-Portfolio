@@ -47,8 +47,7 @@ window.Portfolio["computer-vision-turret"] = {
     ["Yaw",      "Stepper through a 30:70 gear reduction"],
     ["Pitch",    "Servo on a bearing-supported trunnion"],
     ["Vision",   "Logitech C920, Processing Video Library"],
-    ["Control",  "PD, proportional and derivative terms"],
-    ["Status",   "Built and demonstrated"]
+    ["Control",  "PD, proportional and derivative terms"]
   ],
 
   links: [

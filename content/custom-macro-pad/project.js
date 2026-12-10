@@ -20,8 +20,7 @@ window.Portfolio["custom-macro-pad"] = {
   spec: [
     ["Type",     "Custom input device"],
     ["Timeline", "2025"],
-    ["Tools",    "CAD, FDM printing, firmware"],
-    ["Status",   "Built and in use"]
+    ["Tools",    "CAD, FDM printing, firmware"]
   ],
 
   links: [

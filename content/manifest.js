@@ -16,6 +16,7 @@ window.PORTFOLIO_ORDER = [
   "crius-cubesat",
   "parol6-robotic-arm",
   "computer-vision-turret",
+  "cylinder-wake-cfd",
   "automated-cnc-part-extraction",
   "topology-optimized-subwoofer",
   "pa12-cf-tensile-testing",

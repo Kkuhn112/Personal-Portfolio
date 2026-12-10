@@ -72,10 +72,6 @@
       };
     });
 
-    out.toolbox = all(d, '#toolbox .tool-group').map(function (g) {
-      return { heading: txt(g.querySelector('h3')), chips: all(g, '.chip').map(txt) };
-    });
-
     out.education = all(d, '#education .card').map(function (c) {
       return {
         kicker: txt(c.querySelector('.kicker')),
@@ -163,16 +159,6 @@
           '</div></div>';
       });
       out += '</div>';
-    }
-
-    if (site.toolbox.length) {
-      out += '<div class="sec"><p class="eyebrow">Technical Toolbox</p><h2>Tools and methods</h2><div class="toolbox">';
-      site.toolbox.forEach(function (g) {
-        out += '<div class="tool-group"><h3>' + esc(g.heading) + '</h3><div class="chips">' +
-          g.chips.map(function (ch) { return '<span class="chip">' + esc(ch) + '</span>'; }).join('') +
-          '</div></div>';
-      });
-      out += '</div></div>';
     }
 
     if (site.education.length) {

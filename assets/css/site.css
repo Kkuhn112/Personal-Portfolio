@@ -244,10 +244,6 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 650; letter-spacing: -0.02em; l
 .exp-body li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border: 1.4px solid var(--accent); transform: rotate(45deg); }
 .exp-body li strong { color: var(--ink); font-weight: 600; }
 
-/* ---------- Toolbox ---------- */
-.toolbox { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden; }
-.tool-group { background: var(--bg); padding: clamp(1.3rem, 2.4vw, 1.8rem); }
-.tool-group h3 { font-size: 0.78rem; font-family: var(--mono); letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chip { font-size: 0.88rem; color: var(--ink); font-weight: 500; border: 1px solid var(--line); border-radius: 7px; padding: 0.38rem 0.72rem; background: var(--bg); }
 
@@ -384,7 +380,6 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 650; letter-spacing: -0.02em; l
 @media (max-width: 900px) {
   .two-col { grid-template-columns: 1fr; }
   .work-grid { grid-template-columns: 1fr; }
-  .toolbox { grid-template-columns: 1fr; }
   .proj-header { grid-template-columns: 1fr; align-items: start; }
   .proj-body { grid-template-columns: 1fr; }
   .proj-toc { position: static; display: none; }

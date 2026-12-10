@@ -30,8 +30,7 @@ window.Portfolio["topology-optimized-subwoofer"] = {
     ["Type",    "Custom subwoofer enclosure"],
     ["Role",    "Design, wiring, and integration"],
     ["Drivers", "Salvaged Bose, rewired to a standard impedance"],
-    ["Method",  "SolidWorks topology optimization"],
-    ["Status",  "Complete"]
+    ["Method",  "SolidWorks topology optimization"]
   ],
 
   links: [

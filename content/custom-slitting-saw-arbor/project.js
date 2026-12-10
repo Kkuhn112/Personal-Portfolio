@@ -23,8 +23,7 @@ window.Portfolio["custom-slitting-saw-arbor"] = {
   spec: [
     ["Type",     "Slitting saw arbor"],
     ["Timeline", "2025"],
-    ["Tools",    "Turning, milling, metrology"],
-    ["Status",   "In use"]
+    ["Tools",    "Turning, milling, metrology"]
   ],
 
   links: [

@@ -34,8 +34,7 @@ window.Portfolio["pa12-cf-tensile-testing"] = {
     ["Material", "Sunlu Nylon PA12-CF"],
     ["Context",  "Faculty research support, CU Denver"],
     ["Role",     "Specimen production and process control"],
-    ["Purpose",  "Teaching aid and material data"],
-    ["Status",   "Samples delivered, testing underway"]
+    ["Purpose",  "Teaching aid and material data"]
   ],
 
   links: [

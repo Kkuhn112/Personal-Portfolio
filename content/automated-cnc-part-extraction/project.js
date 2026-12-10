@@ -24,8 +24,7 @@ window.Portfolio["automated-cnc-part-extraction"] = {
   spec: [
     ["Context",   "Omni-X production floor"],
     ["Timeline",  "2025"],
-    ["Materials", "Chemical-resistant carbon fiber, additive"],
-    ["Status",    "Deployed"]
+    ["Materials", "Chemical-resistant carbon fiber, additive"]
   ],
 
   links: [

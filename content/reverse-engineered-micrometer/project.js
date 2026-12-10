@@ -35,8 +35,7 @@ window.Portfolio["reverse-engineered-micrometer"] = {
     ["Brief",    "Reverse engineer an assembly of more than 15 parts"],
     ["Tools",    "SolidWorks, FDM printing"],
     ["Result",   "Repeatable within 0.005 in"],
-    ["Focus",    "DFM, DFA, and tolerancing"],
-    ["Status",   "Complete"]
+    ["Focus",    "DFM, DFA, and tolerancing"]
   ],
 
   links: [

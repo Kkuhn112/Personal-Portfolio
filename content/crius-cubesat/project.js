@@ -50,8 +50,7 @@ window.Portfolio["crius-cubesat"] = {
     ["Fasteners", "2-56 screws into custom nut plates"],
     ["Analysis",  "SolidWorks static and dynamic, 20 to 2000 Hz"],
     ["Margins",   "1.4 working, 2.0 simulation"],
-    ["Process",   "3-axis CNC milling"],
-    ["Status",    "Design and analysis complete"]
+    ["Process",   "3-axis CNC milling"]
   ],
 
   links: [

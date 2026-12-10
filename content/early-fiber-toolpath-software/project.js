@@ -38,8 +38,7 @@ window.Portfolio["early-fiber-toolpath-software"] = {
     ["Role",    "Undergraduate Researcher"],
     ["Type",    "Software prototype"],
     ["Output",  "Fiber toolpath G-code"],
-    ["Shared",  "Presented to the research group"],
-    ["Status",  "Early prototype, not continued in this form"]
+    ["Shared",  "Presented to the research group"]
   ],
 
   links: [

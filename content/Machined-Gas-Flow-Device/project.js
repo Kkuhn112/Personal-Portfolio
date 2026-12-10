@@ -28,8 +28,7 @@ window.Portfolio["Machined-Gas-Flow-Device"] = {
     ["Focus",     "CFD-Informed Design & DFM"],
     ["Timeline",  "2025"],
     ["Material",  "4140 Steel"],
-    ["Process",   "Manual Mill & Lathe"],
-    ["Status",    "Manufactured & Tested"]
+    ["Process",   "Manual Mill & Lathe"]
   ],
 
   links: [

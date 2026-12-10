@@ -56,7 +56,7 @@ img { max-width: 100%; display: block; }
 .page:last-child { break-after: auto; page-break-after: auto; }
 /* Keep headings with the text that follows, and never split a figure */
 h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
-figure, .fig, .spec, .exp-item, .edu-card, .tool-group {
+figure, .fig, .spec, .exp-item, .edu-card {
   break-inside: avoid; page-break-inside: avoid;
 }
 
@@ -115,15 +115,6 @@ figure, .fig, .spec, .exp-item, .edu-card, .tool-group {
   content: ""; position: absolute; left: 0; top: 0.62em;
   width: 1.5mm; height: 1.5mm; border: 0.35mm solid var(--accent); transform: rotate(45deg);
 }
-
-/* ---------- Toolbox ---------- */
-.toolbox { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; }
-.tool-group h3 {
-  font-family: var(--mono); font-size: 7.6pt; letter-spacing: 0.13em;
-  text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 2.5mm;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 1.6mm; }
-.chip { font-size: 8.6pt; color: var(--ink); font-weight: 500; border: 1px solid var(--line); border-radius: 1.6mm; padding: 1mm 2.2mm; }
 
 /* ---------- Education ---------- */
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
