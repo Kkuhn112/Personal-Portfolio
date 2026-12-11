@@ -31,7 +31,7 @@ window.Portfolio["cylinder-wake-cfd"] = {
 
   spec: [
     ["Course",   "MECH 3021, Fluid Mechanics, CU Denver"],
-    ["Team",     "Five students, Dr. Linyue Gao instructing"],
+    ["Team",     "Joshua Herbert and Kestin Kuhn, Dr. Linyue Gao instructing"],
     ["Software", "ANSYS Fluent 2026R1, 2D laminar"],
     ["Geometry", "1 m cylinder, 8 m upstream, 20 m downstream"],
     ["Sweep",    "24 cases, Reynolds 0.1 to 100"],
